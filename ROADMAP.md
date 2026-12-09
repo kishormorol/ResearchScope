@@ -1,6 +1,22 @@
 # ResearchScope — Roadmap
 
-## v0.1 — MVP (current)
+Last reviewed: 9 Dec 2026. Ticked items are in the code on `main`. Open items in v0.3 are the best
+place to start contributing; see [CONTRIBUTING.md](CONTRIBUTING.md) and the
+[code of conduct](CODE_OF_CONDUCT.md).
+
+## Shipped since the MVP (Apr–Jul 2026)
+
+- [x] More data sources: OpenAlex, Semantic Scholar (bulk A* coverage: AAAI, IJCAI, CHI, SIGIR, WWW, KDD, WSDM, SIGMOD, ICSE), PMLR, CVF Open Access (CVPR, ICCV, ECCV) and the NeurIPS/ICML/ICLR virtual-site listings
+- [x] 20 Q1 journals tracked (JMLR, TMLR, TACL, TPAMI, IJCV and others)
+- [x] FastAPI backend on Railway: PostgreSQL full-text search, JWT accounts, favourites and notes (`backend/`)
+- [x] Conference recommender (TF-IDF venue matching) and journal recommender
+- [x] Hugging Face dataset `kishormorol/researchscope-papers`, pushed after every pipeline run (paper records and instruction-tuning pairs)
+- [x] Full-text section dataset from A* papers via GROBID (`src/fulltext/`)
+- [x] CiteLens integration for citation analysis of any arXiv paper
+- [x] Three-theme interface
+
+
+## v0.1 — MVP (Apr 2026, done)
 
 **Data sources:**
 - [x] arXiv preprints (via `arxiv` package + Atom API fallback)
@@ -41,7 +57,9 @@
 ## v0.2 — Conference Expansion
 
 - [x] **OpenReview connector** — ICLR, NeurIPS, ICML, COLM with oral/spotlight/poster acceptance-tier signals (feeds `quality_hint`; oral/spotlight surfaced as paper badges)
-- [ ] **PMLR connector** — ICML proceedings
+- [x] **PMLR connector** — ICML proceedings (`src/connectors/pmlr_connector.py`)
+- [x] **CVF connector** — CVPR, ICCV, ECCV (`src/connectors/cvf_connector.py`)
+- [x] **Conference virtual-site connector** — NeurIPS, ICML, ICLR accepted-paper listings, used because the OpenReview API now blocks anonymous CI requests (`src/connectors/miniconf_connector.py`)
 - [ ] Per-conference explorer pages with theme detection
 - [ ] Best paper award tracking
 - [ ] Acceptance rate context per venue
@@ -67,11 +85,13 @@
 
 ## v0.4 — LLM Enrichment (optional)
 
+- [x] Full-text PDF parsing via GROBID, split into sections (`src/fulltext/`)
+- [x] Chat with a paper: cited, streamed answers in the API (`backend/app/routers/chat.py`); switched off on the live API until a model provider is configured
+
 - [ ] Optional LLM-powered enrichment stage (requires API key)
   - Better summaries from full PDF text
   - Richer "why it matters" explanations
   - Automatic limitations extraction from PDFs
-- [ ] PDF parsing via `pymupdf4llm` or similar
 - [ ] Preserve rule-based fallback when no API key is set
 
 ---
@@ -104,29 +124,29 @@
 
 ---
 
-## Future Conference Connectors
+## Conference Connectors
 
 | Conference | Area | Status |
 |---|---|---|
-| ICLR | ML | Planned (v0.2) |
-| NeurIPS | ML | Planned (v0.2) |
-| ICML | ML | Planned (v0.2) |
-| COLM | LM | Planned (v0.2) |
-| CVPR | CV | Planned |
-| ICCV | CV | Planned |
-| ECCV | CV | Planned |
-| CHI | HCI | Planned |
-| SIGIR | IR | Planned |
-| AAAI | AI | Planned |
-| IJCAI | AI | Planned |
-| WWW | Web | Planned |
+| ICLR | ML | Done (OpenReview, virtual site) |
+| NeurIPS | ML | Done (OpenReview, virtual site) |
+| ICML | ML | Done (OpenReview, PMLR, virtual site) |
+| COLM | LM | Done (OpenReview) |
+| CVPR | CV | Done (CVF) |
+| ICCV | CV | Done (CVF) |
+| ECCV | CV | Done (CVF) |
+| CHI | HCI | Done (Semantic Scholar bulk) |
+| SIGIR | IR | Done (Semantic Scholar bulk) |
+| AAAI | AI | Done (Semantic Scholar bulk) |
+| IJCAI | AI | Done (Semantic Scholar bulk) |
+| WWW | Web | Done (Semantic Scholar bulk) |
 
 ---
 
-## Known Limitations (MVP)
+## Known Limitations
 
 - Affiliation extraction is heuristic (keyword matching) — no ground-truth author-institution database
-- Deduplication uses title Jaccard similarity — may miss paraphrased titles
+- Deduplication matches arXiv IDs first, then title Jaccard similarity — may miss paraphrased titles (embeddings planned for v0.3)
 - All tagging and difficulty are rule-based — LLM enrichment planned for v0.4
 - ACL search API availability is not guaranteed — falls back gracefully to empty
 - No persistent state between pipeline runs (each run is a full refresh)
