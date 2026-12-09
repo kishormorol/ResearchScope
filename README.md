@@ -431,6 +431,7 @@ The statement above describes the public dataset. When Chat with Paper is enable
 | Saad Chowdhury | [@0Sa-ad0](https://github.com/0Sa-ad0) | Contributor |
 
 Want to contribute? See [CONTRIBUTING.md](CONTRIBUTING.md).
+AI tools are welcome if you disclose them; see the [AI policy](AI_POLICY.md).
 
 ---
 
