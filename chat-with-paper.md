@@ -334,7 +334,7 @@ CHAT_PDF_REQUESTS_PER_IP_PER_MINUTE=60
 CHAT_GLOBAL_DAILY_PROVIDER_REQUEST_BUDGET=500
 CHAT_GLOBAL_DAILY_PROVIDER_TOKEN_BUDGET=2000000
 OPENAI_API_KEY=replace-with-server-side-key
-ALLOWED_ORIGINS=https://kishormorol.github.io,http://127.0.0.1:8080,http://localhost:8080
+ALLOWED_ORIGINS=https://kishormorol.github.io,https://frontsteplabs.github.io,http://127.0.0.1:8080,http://localhost:8080
 ```
 
 Recommended current settings:

@@ -59,7 +59,7 @@ _CONTEXT_CHARS_PER_SECTION = 2500
 # can afford to skip the few giant ones. Override via build_dataset(max_pdf_mb=).
 _MAX_PDF_BYTES = 5 * 1024 * 1024
 _DOWNLOAD_TIMEOUT = 60
-_UA = "ResearchScope/1.0 (+https://github.com/kishormorol/ResearchScope)"
+_UA = "ResearchScope/1.0 (+https://github.com/frontsteplabs/ResearchScope)"
 
 
 def select_papers(

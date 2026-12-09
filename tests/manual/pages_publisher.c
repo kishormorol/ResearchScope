@@ -146,8 +146,8 @@ int main(int argc, char **argv) {
     }
     Doc d = load(argv[2], "deploy"), h = load(argv[2], "hf-space");
     yaml_node_t *deploy = job(&d, "deploy"), *sync = job(&d, "sync-space"), *mirror = job(&h, "sync");
-    assert(text(field(&d, deploy, "if"), "github.repository == 'kishormorol/ResearchScope'"));
-    assert(text(field(&h, mirror, "if"), "github.repository == 'kishormorol/ResearchScope'"));
+    assert(text(field(&d, deploy, "if"), "github.repository == 'frontsteplabs/ResearchScope'"));
+    assert(text(field(&h, mirror, "if"), "github.repository == 'frontsteplabs/ResearchScope'"));
     assert(text(field(&h, mirror, "timeout-minutes"), "10"));
     guard(&d, deploy); guard(&h, mirror);
     yaml_node_t *checkout = step(&d, deploy, "uses", "actions/checkout@v7");

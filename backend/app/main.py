@@ -35,7 +35,7 @@ app = FastAPI(
 # additional origins (comma-separated), e.g. for local development.
 _raw = os.environ.get(
     "ALLOWED_ORIGINS",
-    "https://kishormorol.github.io",
+    "https://kishormorol.github.io,https://frontsteplabs.github.io",
 )
 _allowed_origins = [o.strip() for o in _raw.split(",") if o.strip()]
 

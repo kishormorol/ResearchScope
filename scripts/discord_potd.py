@@ -15,7 +15,7 @@ import sys
 import urllib.request
 from datetime import date, datetime, timezone
 
-PAPERS_URL = "https://kishormorol.github.io/ResearchScope/data/papers.json"
+PAPERS_URL = "https://frontsteplabs.github.io/ResearchScope/data/papers.json"
 ARXIV_VENUES = {"arXiv", "Unknown", "", None}
 POOL_SIZE = 60
 
@@ -100,7 +100,7 @@ def build_payload(paper: dict) -> dict:
         "username": "ResearchScope",
         "content": (
             "📬 **Paper of the Day** is here! Read it and explore more at "
-            "👉 https://kishormorol.github.io/ResearchScope/"
+            "👉 https://frontsteplabs.github.io/ResearchScope/"
         ),
         "embeds": [embed],
     }
@@ -113,7 +113,7 @@ def post_to_discord(webhook_url: str, payload: dict) -> None:
         data=data,
         headers={
             "Content-Type": "application/json",
-            "User-Agent": "ResearchScopeBot/1.0 (https://github.com/kishormorol/ResearchScope)",
+            "User-Agent": "ResearchScopeBot/1.0 (https://github.com/frontsteplabs/ResearchScope)",
         },
         method="POST",
     )

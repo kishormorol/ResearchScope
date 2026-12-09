@@ -124,7 +124,7 @@ function extractArxivId(url) {
 function citelensBtn(paper) {
   const arxivId = extractArxivId(paper.paper_url || paper.url || '');
   if (!arxivId) return '';
-  const href = `https://kishormorol.github.io/CiteLens/?q=${encodeURIComponent(arxivId)}`;
+  const href = `https://frontsteplabs.github.io/CiteLens/?q=${encodeURIComponent(arxivId)}`;
   return `<a href="${escHtml(href)}" target="_blank" rel="noopener"
     class="mt-3 inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-md border"
     style="color:var(--rs-primary);border-color:var(--rs-primary)"
@@ -452,7 +452,7 @@ function initSearch() {
 // ── GitHub Star count ─────────────────────────────────────────────────
 async function initStarCount() {
   try {
-    const res = await fetch('https://api.github.com/repos/kishormorol/ResearchScope');
+    const res = await fetch('https://api.github.com/repos/frontsteplabs/ResearchScope');
     if (!res.ok) return;
     const data = await res.json();
     const count = data.stargazers_count ?? 0;
@@ -510,7 +510,7 @@ function tweetPaperUrl(paper) {
   const venue   = [paper.venue, paper.year].filter(Boolean).join(' ');
   const score   = paper.paper_score ? ` | ${(+paper.paper_score).toFixed(1)}/10` : '';
   const snippet = (paper.abstract || paper.summary || '').slice(0, 160);
-  const pageUrl = `https://kishormorol.github.io/ResearchScope/papers.html?q=${encodeURIComponent(paper.title || '')}`;
+  const pageUrl = `https://frontsteplabs.github.io/ResearchScope/papers.html?q=${encodeURIComponent(paper.title || '')}`;
   const text    = `${paper.title}\n${venue}${score}\n\n${snippet}…\n\nResearchScope\n${pageUrl}\n\n#AIResearch #MachineLearning #ResearchScope`;
   return `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
 }
@@ -548,7 +548,7 @@ function renderPotdCard(paper) {
     <p class="potd-abstract">${escHtml((paper.abstract || paper.summary || '').slice(0, 300))}</p>
     <div class="potd-actions">
       <a href="${escHtml(url)}" target="_blank" rel="noopener" class="potd-btn potd-btn-primary">Read Paper →</a>
-      ${(() => { const aid = extractArxivId(url); return aid ? `<a href="https://kishormorol.github.io/CiteLens/?q=${encodeURIComponent(aid)}" target="_blank" rel="noopener" class="potd-btn potd-btn-ghost" title="See who cited this paper">Analyze citations</a>` : ''; })()}
+      ${(() => { const aid = extractArxivId(url); return aid ? `<a href="https://frontsteplabs.github.io/CiteLens/?q=${encodeURIComponent(aid)}" target="_blank" rel="noopener" class="potd-btn potd-btn-ghost" title="See who cited this paper">Analyze citations</a>` : ''; })()}
       <a href="${escHtml(tweetPaperUrl(paper))}" target="_blank" rel="noopener" class="potd-btn potd-btn-ghost">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.738-8.835L1.254 2.25H8.08l4.259 5.631zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
         Share

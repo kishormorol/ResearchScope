@@ -6,7 +6,7 @@
 
 Stop skimming paper lists. ResearchScope scores papers by impact, surfaces research gaps, recommends venues, and tracks who's driving the frontier — updated daily.
 
-[![Live Site](https://img.shields.io/badge/Live%20Site-kishormorol.github.io%2FResearchScope-7c3aed?style=for-the-badge&logo=github)](https://kishormorol.github.io/ResearchScope/)
+[![Live Site](https://img.shields.io/badge/Live%20Site-frontsteplabs.github.io%2FResearchScope-7c3aed?style=for-the-badge&logo=github)](https://frontsteplabs.github.io/ResearchScope/)
 [![API](https://img.shields.io/badge/API-Railway-0B0D0E?style=for-the-badge&logo=railway)](https://researchscope-production.up.railway.app/docs)
 [![HF Dataset](https://img.shields.io/badge/Dataset-HuggingFace-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)](https://huggingface.co/datasets/kishormorol/researchscope-papers)
 [![HF Space](https://img.shields.io/badge/Space-HuggingFace-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)](https://huggingface.co/spaces/kishormorol/ResearchScope)
@@ -32,7 +32,7 @@ ResearchScope is an **open research intelligence platform** for computer science
 
 The frontend is a static site on GitHub Pages backed by a **FastAPI REST API** on Railway.
 
-👉 **[Open ResearchScope](https://kishormorol.github.io/ResearchScope/)** · 📖 **[API Docs](https://researchscope-production.up.railway.app/docs)**
+👉 **[Open ResearchScope](https://frontsteplabs.github.io/ResearchScope/)** · 📖 **[API Docs](https://researchscope-production.up.railway.app/docs)**
 
 ---
 
@@ -311,7 +311,7 @@ tests/                    # pytest suite (110+ tests)
 
 ```bash
 # Clone and install
-git clone https://github.com/kishormorol/ResearchScope.git
+git clone https://github.com/frontsteplabs/ResearchScope.git
 cd ResearchScope
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
@@ -371,7 +371,7 @@ deleting existing embedding data.
 
 ## Works with CiteLens
 
-ResearchScope and [CiteLens](https://kishormorol.github.io/CiteLens/) are companion tools:
+ResearchScope and [CiteLens](https://frontsteplabs.github.io/CiteLens/) are companion tools:
 
 ```
 ResearchScope ──── "Here's a paper worth reading today"
@@ -419,7 +419,7 @@ The statement above describes the public dataset. When Chat with Paper is enable
 
 ## Contributors
 
-[![Contributors](https://contrib.rocks/image?repo=kishormorol/ResearchScope)](https://github.com/kishormorol/ResearchScope/graphs/contributors)
+[![Contributors](https://contrib.rocks/image?repo=frontsteplabs/ResearchScope)](https://github.com/frontsteplabs/ResearchScope/graphs/contributors)
 
 | Contributor | GitHub | Role |
 |---|---|---|

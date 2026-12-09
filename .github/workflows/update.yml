@@ -15,7 +15,7 @@ concurrency:
 jobs:
   update-data:
     name: Fetch & Process Research Data
-    if: github.repository == 'kishormorol/ResearchScope' || github.event_name == 'workflow_dispatch'
+    if: github.repository == 'frontsteplabs/ResearchScope' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     outputs:
       changed: ${{ steps.check.outputs.changed }}
@@ -83,7 +83,7 @@ jobs:
   deploy-pages:
     name: Deploy to GitHub Pages
     needs: update-data
-    if: github.repository == 'kishormorol/ResearchScope'
+    if: github.repository == 'frontsteplabs/ResearchScope'
     permissions:
       contents: read
       pages: write

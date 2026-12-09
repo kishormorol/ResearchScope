@@ -60,7 +60,7 @@ assert.equal(
 assert.equal(
   core.safeViewerUrl(
     'https://researchscope-production.up.railway.app/papers/arxiv%3A2501.1/pdf',
-    'https://kishormorol.github.io/ResearchScope/chat-paper',
+    'https://frontsteplabs.github.io/ResearchScope/chat-paper',
     'https://researchscope-production.up.railway.app'
   ),
   'https://researchscope-production.up.railway.app/papers/arxiv%3A2501.1/pdf'

@@ -13,7 +13,7 @@ import io
 
 from playwright.async_api import async_playwright
 
-BASE_URL = "https://kishormorol.github.io/ResearchScope"
+BASE_URL = "https://frontsteplabs.github.io/ResearchScope"
 OUT_PATH = Path(__file__).parent.parent / "docs" / "demo.gif"
 VIEWPORT = {"width": 1280, "height": 800}
 
