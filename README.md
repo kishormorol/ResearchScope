@@ -2,7 +2,7 @@
 
 # ResearchScope
 
-**CS Research Intelligence Platform — 250,000+ papers, scored, ranked, and searchable.**
+**CS Research Intelligence Platform — 340,000+ papers, scored, ranked, and searchable.**
 
 Stop skimming paper lists. ResearchScope scores papers by impact, surfaces research gaps, recommends venues, and tracks who's driving the frontier — updated daily.
 
@@ -25,7 +25,7 @@ Stop skimming paper lists. ResearchScope scores papers by impact, surfaces resea
 
 ## What is ResearchScope?
 
-ResearchScope is an **open research intelligence platform** for computer science and AI. A daily GitHub Actions pipeline fetches papers from **6 data sources** (arXiv, OpenAlex, ACL Anthology, OpenReview, PMLR, CVF, Semantic Scholar), enriches them with multi-signal scores, detects research gaps, and syncs to two backends:
+ResearchScope is an **open research intelligence platform** for computer science and AI. A daily GitHub Actions pipeline fetches papers from **7 data sources** (arXiv, OpenAlex, ACL Anthology, OpenReview, PMLR, CVF, Semantic Scholar), enriches them with multi-signal scores, detects research gaps, and syncs to two backends:
 
 - **Railway PostgreSQL** — full dataset, powers the REST API with full-text search and live browser queries
 - **Hugging Face Hub** — public JSONL dataset for LLM training
@@ -81,7 +81,7 @@ researchscope gaps --top-n 25
 
 > **Note:** `search --save` persists results to a local store first; `list-papers` and `gaps` operate on those saved papers. Run a save before using them.
 
-> The CLI is a self-contained prototype. The full ResearchScope platform — 100K+ papers, venue recommenders, and the web dashboard — lives at the links above and in [`src/`](src/).
+> The CLI is a self-contained prototype. The full ResearchScope platform — 340,000+ papers, venue recommenders, and the web dashboard — lives at the links above and in [`src/`](src/).
 
 ---
 
@@ -92,7 +92,7 @@ researchscope gaps --top-n 25
 | **Jul 2026** | **Three-theme interface** — pick **Atelier Zero** (warm editorial), **Industrial Brutalist** (high-contrast), or **Field Notes** (tactile) from the nav; selection persists across pages and reloads with no flash. Rebuilt responsive navigation + modular CSS architecture |
 | **Jun 2026** | **OpenReview Acceptance Tiers** — oral/spotlight/poster signals captured for ICLR, NeurIPS, ICML & COLM; oral/spotlight boost paper scores and show as badges. Coverage extended through ICLR 2026, NeurIPS 2025, ICML 2025 |
 | **Jun 2026** | **Journal Recommender** — paste title + abstract to match against 20 Q1 journals (JMLR, TPAMI, Nature MI, CSUR…) with impact factor, review timeline, and open access info |
-| **Jun 2026** | **FastAPI Backend on Railway** — full REST API with JWT auth, favourites, PostgreSQL full-text search (100K+ papers). User accounts synced across devices |
+| **Jun 2026** | **FastAPI Backend on Railway** — full REST API with JWT auth, favourites, PostgreSQL full-text search. User accounts synced across devices |
 | **Jun 2026** | **OpenAlex Integration** — 250M+ work catalogue added as a data source, covering ML/NLP/CV/IR concept groups |
 | **Jun 2026** | **HuggingFace Training Dataset** — `kishormorol/researchscope-papers` auto-pushed after every pipeline run: raw metadata JSONL + instruction-tuning pairs |
 | **Jun 2026** | **20 Q1 Journals** — JMLR, TMLR, TACL, TPAMI, IJCV, AIJ, TNNLS, Nature MI, CSUR, TIP, MLJ, TKDE, DAMI, NN, PR, CL, IPM, JACM, NatComms, TOIS |
@@ -106,12 +106,12 @@ researchscope gaps --top-n 25
 
 | Feature | Description |
 |---|---|
-| 📄 **100K+ papers** | Scored by recency, venue rank, acceptance tier (oral/spotlight), novelty, author prestige, and citation quality |
+| 📄 **340,000+ papers** | Scored by recency, venue rank, acceptance tier (oral/spotlight), novelty, author prestige, and citation quality |
 | 🎓 **A* Conference coverage** | NeurIPS, ICML, ICLR, CVPR, ACL, EMNLP, AAAI, IJCAI, CHI, SIGIR, WWW, KDD and more |
 | 📖 **20 Q1 Journals** | JMLR, TMLR, TACL, TPAMI, Nature MI, and 15 more — with IF, review time, OA status |
 | 🎯 **Venue Recommenders** | Conference + Journal recommenders: paste abstract → ranked matches with expectations |
 | ⏰ **Deadline tracker** | Live countdowns to A*/A conference deadlines across 10 CS areas — abstract, paper, and notification dates |
-| 🔍 **Full-text search** | PostgreSQL `tsvector` search across 100K+ papers via Railway API |
+| 🔍 **Full-text search** | PostgreSQL `tsvector` search across 340,000+ papers via Railway API |
 | 👤 **User accounts** | JWT auth, favourites synced across devices via Railway backend |
 | 💬 **Chat with Paper** | Authenticated split-screen PDF chat with page citations and cross-device history (provider-configured) |
 | 🕳 **Research gaps** | 3-layer extraction: explicit, pattern-detected, and starter ideas |
@@ -213,12 +213,14 @@ Interactive docs: **[/docs](https://researchscope-production.up.railway.app/docs
 
 ## LLM Training Dataset
 
-The paper dataset is published on HuggingFace and auto-updated after every pipeline run.
+The paper dataset is published on HuggingFace and auto-updated after every pipeline run. It is a
+subset of the live database: about 35,000 paper records (34,892 on 9 Dec 2026), while the
+Railway database behind the API holds 340,945 (the `total` from `GET /papers`, 9 Dec 2026).
 
 ```python
 from datasets import load_dataset
 
-# 100K+ raw paper records (pretraining / RAG)
+# about 35,000 paper records (pretraining / RAG)
 papers = load_dataset("kishormorol/researchscope-papers",
                       data_files="data/papers.jsonl", split="train")
 
