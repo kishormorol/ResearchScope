@@ -78,7 +78,27 @@ _VENUE_MAP: dict[str, tuple[str, str]] = {
     "ACM Transactions on Knowledge Discovery from Data": ("TKDD", "A"),
     "Autonomous Agents and Multi-Agent Systems": ("JAAMAS", "A"),
     "ACM Transactions on Graphics": ("TOG", "A*"),
+    # Other names for the same venues, verified against OpenAlex source records.
+    "Proceedings of the AAAI Conference on Artificial Intelligence": ("AAAI", "A*"),
+    "Conference on Empirical Methods in Natural Language Processing (EMNLP)": (
+        "EMNLP",
+        "A*",
+    ),
+    "Proceedings of the conference - Association for Computational "
+    "Linguistics. Meeting": ("ACL", "A*"),
+    "Annual Meeting of the Association for Computational Linguistics (ACL)": (
+        "ACL",
+        "A*",
+    ),
+    "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)": (
+        "CVPR",
+        "A*",
+    ),
+    "IEEE Computer Society Conference on Computer Vision and Pattern "
+    "Recognition/Proceedings - IEEE Computer Society Conference on "
+    "Computer Vision and Pattern Recognition/Proceedings": ("CVPR", "A*"),
 }
+_VENUE_BY_NAME = {name.casefold(): venue for name, venue in _VENUE_MAP.items()}
 
 # OpenAlex source IDs for the top CS journals → (canonical short name, rank).
 # Used by fetch_journals() to pull every paper from a journal by venue, the
@@ -129,14 +149,9 @@ def _reconstruct_abstract(inv: dict[str, list[int]] | None) -> str:
 
 
 def _map_venue(source: dict[str, Any]) -> tuple[str, str]:
-    """Return (canonical_name, rank) for an OpenAlex source dict."""
+    """Match a full source name or return the original name with no rank."""
     name = str(source.get("display_name") or "").strip()
-    if name in _VENUE_MAP:
-        return _VENUE_MAP[name]
-    for key, val in _VENUE_MAP.items():
-        if key.lower() in name.lower():
-            return val
-    return (name, "")
+    return _VENUE_BY_NAME.get(name.casefold(), (name, ""))
 
 
 def _work_to_paper(work: dict[str, Any]) -> Paper | None:
@@ -172,12 +187,16 @@ def _work_to_paper(work: dict[str, Any]) -> Paper | None:
     doi      = str(work.get("doi") or "").replace("https://doi.org/", "")
     oa       = work.get("open_access") or {}
     pdf_url  = str(oa.get("oa_url") or "")
-    paper_url = f"https://doi.org/{doi}" if doi else str(loc.get("landing_page_url") or "")
+    paper_url = (
+        f"https://doi.org/{doi}" if doi else str(loc.get("landing_page_url") or "")
+    )
 
     # Tags from concepts
     tags = [
         str(c.get("display_name") or "")
-        for c in sorted(work.get("concepts") or [], key=lambda x: -(x.get("score") or 0))
+        for c in sorted(
+            work.get("concepts") or [], key=lambda x: -(x.get("score") or 0)
+        )
         if c.get("score", 0) > 0.3
     ][:6]
 
@@ -285,7 +304,12 @@ class OpenAlexConnector(BaseConnector):
                 papers = self._fetch_journal_source(
                     source_id, year_flt, max_per_source, from_created_date
                 )
-                log.info("[openalex] journal %s (%s) → %d papers", short, source_id, len(papers))
+                log.info(
+                    "[openalex] journal %s (%s) → %d papers",
+                    short,
+                    source_id,
+                    len(papers),
+                )
                 for p in papers:
                     if p.id in seen:
                         continue
@@ -332,7 +356,9 @@ class OpenAlexConnector(BaseConnector):
             if max_per_source and len(papers) >= max_per_source:
                 return papers[:max_per_source]
 
-            cursor = data.get("meta", {}).get("next_cursor") or data.get("next_cursor") or ""
+            cursor = (
+                data.get("meta", {}).get("next_cursor") or data.get("next_cursor") or ""
+            )
             if not results or not cursor:
                 break
             time.sleep(_DELAY)
@@ -365,7 +391,10 @@ class OpenAlexConnector(BaseConnector):
         self, concept_ids: list[str], from_created_date: str | None = None
     ) -> list[Paper]:
         concept_filter = "|".join(concept_ids)
-        base_filter    = f"concepts.id:{concept_filter},type:article,publication_year:>={self._from_year}"
+        base_filter = (
+            f"concepts.id:{concept_filter},type:article,"
+            f"publication_year:>={self._from_year}"
+        )
         if from_created_date:
             base_filter += f",from_created_date:{from_created_date}"
 

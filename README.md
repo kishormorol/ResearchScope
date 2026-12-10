@@ -245,6 +245,8 @@ instruct = load_dataset("kishormorol/researchscope-papers",
 | **CVF** | CVPR (2021–25), ICCV (2021+23), ECCV (2020+22+24) | Monthly |
 | **Semantic Scholar** | AAAI, IJCAI, KDD, WWW, SIGIR, WSDM, CHI, SIGMOD, ICSE + journals | Monthly |
 
+OpenAlex keyword and concept searches assign a venue rank when the full source name matches a known title or alias, ignoring case. Other venues keep their OpenAlex names and have no rank.
+
 ---
 
 ## Project Layout
