@@ -18,6 +18,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from typing import Any
+from urllib.parse import urljoin, urlsplit
 
 from src.connectors.base import BaseConnector
 from src.normalization.schema import Paper
@@ -60,12 +61,15 @@ class _CVFListParser(HTMLParser):
           <div class="abstract hide">Abstract text...</div>
           Authors: Author1, Author2, ...
         </dd>
+        <dd><a href="/content/.../papers/paper.pdf">pdf</a></dd>
     """
 
     def __init__(self) -> None:
         super().__init__()
         self.papers: list[dict[str, Any]] = []
         self._current: dict[str, Any] | None = None
+        self._pending_links: dict[str, Any] | None = None
+        self._in_links_dd = False
         self._in_ptitle = False
         self._in_authors_dd = False
         self._in_abstract = False
@@ -74,6 +78,10 @@ class _CVFListParser(HTMLParser):
     def handle_starttag(self, tag: str, attrs: list) -> None:
         attr_dict = dict(attrs)
         cls = attr_dict.get("class", "")
+
+        if tag == "dt":
+            self._pending_links = None
+            self._in_links_dd = False
 
         if tag == "dt" and "ptitle" in cls:
             self._current = {"title": "", "url": "", "pdf_url": "", "abstract": "", "authors_text": ""}
@@ -87,6 +95,16 @@ class _CVFListParser(HTMLParser):
         elif tag == "dd" and self._current is not None:
             self._in_authors_dd = True
             self._dd_depth += 1
+
+        elif tag == "dd" and self._pending_links is not None:
+            self._in_links_dd = True
+            self._dd_depth += 1
+
+        elif tag == "a" and self._in_links_dd and self._pending_links is not None:
+            href = attr_dict.get("href") or ""
+            path = urlsplit(href).path
+            if "/papers/" in path and path.lower().endswith(".pdf"):
+                self._pending_links["pdf_url"] = urljoin(f"{_BASE}/", href)
 
         elif tag == "input" and self._current is not None:
             name = attr_dict.get("name", "")
@@ -111,7 +129,15 @@ class _CVFListParser(HTMLParser):
                     raw = self._current.get("authors_text", "")
                     self._current["authors"] = _parse_authors(raw)
                     self.papers.append(self._current)
+                    self._pending_links = self._current
                     self._current = None
+        elif tag == "dd" and self._in_links_dd:
+            self._dd_depth -= 1
+            if self._dd_depth == 0:
+                self._in_links_dd = False
+                self._pending_links = None
+        elif tag == "dl":
+            self._pending_links = None
 
     def handle_data(self, data: str) -> None:
         if self._current is None:
