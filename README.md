@@ -250,61 +250,88 @@ instruct = load_dataset("kishormorol/researchscope-papers",
 ## Project Layout
 
 ```
-.github/workflows/
-  pipeline.yml            # daily arXiv + OpenAlex pipeline
-  conference-sync.yml     # monthly full conference + journal sync
-  backfill.yml            # manual historical backfill
-  discord-potd.yml        # daily Paper of the Day → Discord
-backend/                  # FastAPI REST API (deployed on Railway)
+.github/                         # GitHub Actions and repository templates
+  workflows/
+    backfill.yml                 # manual historical paper backfill
+    conference-backfill.yml      # backfill conference catalogs
+    conference-sync.yml          # monthly conference sync
+    deploy.yml                   # publish the site to GitHub Pages
+    discord-potd.yml             # send Paper of the Day to Discord
+    hf-space.yml                 # sync the Hugging Face Space
+    journal-sync.yml             # refresh journal data
+    pipeline.yml                 # daily arXiv pipeline
+    register-sections-config.yml  # register dataset configuration on Hugging Face
+    sections.yml                 # build the section fine-tuning dataset
+    tests.yml                    # run the Python test suite
+    theme-ui.yml                 # test browser theme switching and persistence
+    update.yml                   # refresh data and deploy the site
+backend/                         # FastAPI REST API (deployed on Railway)
   app/
-    main.py               # FastAPI app with CORS, lifespan
-    database.py           # async SQLAlchemy + asyncpg
-    models.py             # Paper, User, Favourite ORM models
-    schemas.py            # Pydantic v2 schemas
-    auth.py               # JWT + bcrypt
+    main.py                      # FastAPI app setup, CORS and lifespan
+    database.py                  # async SQLAlchemy + asyncpg
+    models.py                    # database models
+    schemas.py                   # Pydantic API schemas
+    schemas_chat.py              # chat request and response schemas
+    auth.py                      # authentication helpers
     routers/
-      papers.py           # GET /papers /conferences /journals
-      search.py           # GET /search (PostgreSQL full-text)
-      auth.py             # POST /auth/register /login GET /me
-      favourites.py       # GET POST DELETE /favourites
-      pipeline.py         # POST /pipeline/trigger
+      auth.py                    # user registration, login and account
+      chat.py                    # conversations and streamed chat responses
+      favourites.py              # saved papers
+      paper_documents.py         # document preparation and retrieval
+      papers.py                  # papers, conferences and journals
+      pipeline.py                # pipeline trigger endpoint
+      search.py                  # PostgreSQL full-text search
+    services/                    # chat, paper documents and supporting services
+  migrations/                    # database migration scripts
   requirements.txt
   railway.toml
-src/
-  pipeline.py             # 11-stage orchestrator
-  connectors/
-    arxiv_connector.py
-    openalex_connector.py # NEW — 250M+ OpenAlex works
-    acl_connector.py
-    openreview_connector.py
-    pmlr_connector.py
-    cvf_connector.py
-    semantic_scholar_connector.py
-  storage/
-    railway_store.py      # Railway PostgreSQL upsert
-    hf_dataset.py         # HuggingFace Hub push
-  sitegen/
-    generator.py
-    conference_recommender.py
-    journal_recommender.py  # NEW — 20 Q1 journals
-config/
-  venues.yaml             # conferences + journals registry
-  topics.yaml             # topic taxonomy
-  weights.yaml            # tuneable score weights
-site/                     # static frontend (GitHub Pages)
-  index.html              # homepage
-  papers.html             # paper browser
-  conferences.html        # A* conference papers
-  journals.html           # Q1 journal papers
-  journal-recommender.html    # NEW
+config/                          # venue, topic and scoring configuration
+  venues.yaml                    # conferences and journals registry
+  topics.yaml                    # topic taxonomy
+  weights.yaml                   # scoring weights
+data/                            # pipeline output directory and benchmark data
+docs/                            # screenshots and demos
+researchscope/                   # standalone CLI prototype published on PyPI
+scripts/                         # dataset, publishing and development utilities
+site/                            # static frontend served by GitHub Pages
+  index.html                     # homepage
+  papers.html                    # paper browser
+  conferences.html               # conference papers
+  journals.html                  # journal papers
+  journal-recommender.html
   conference-recommender.html
   topics.html / authors.html / labs.html
   gaps.html / digest.html / deadlines.html
   search.html / favourites.html / library.html
   assets/js/
-    app.js                # shared utilities + dropdown nav
-    railway-api.js        # Railway API data client + auth
-tests/                    # pytest suite (110+ tests)
+    app.js                       # shared utilities and navigation
+    railway-api.js               # API client and authentication
+src/                             # paper ingestion and site data pipeline
+  pipeline.py                    # orchestrates the pipeline stages
+  aggregation/                   # summarize authors, labs and universities
+  benchmark/                     # build corpus statistics and compare paper sections
+  clustering/                    # group papers into topics and summarize trends
+  connectors/                    # retrieve papers from external sources
+    base.py                      # common data-source connector interface
+    acl_connector.py
+    arxiv_connector.py
+    cvf_connector.py
+    miniconf_connector.py        # accepted papers from conference virtual sites
+    openalex_connector.py
+    openreview_connector.py
+    pmlr_connector.py
+    semantic_scholar_connector.py
+  content/                       # generate reader-facing paper content
+  dedup/                         # identify duplicate papers
+  difficulty/                    # assess paper reading difficulty
+  fulltext/                      # resolve PDFs and segment paper text
+  gaps/                          # extract research gaps from papers
+  normalization/                 # define shared data models
+  scoring/                       # calculate paper and related scores
+  sitegen/                       # build static site data and recommender indexes
+  storage/                       # write results to Railway and Hugging Face
+  tagging/                       # assign paper topics and types
+tests/                           # pytest suite and frontend tests
 ```
 
 ---
