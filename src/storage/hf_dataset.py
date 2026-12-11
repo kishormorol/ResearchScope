@@ -378,7 +378,7 @@ configs:
 
 # ResearchScope Papers
 
-Open CS research paper dataset maintained by [ResearchScope](https://github.com/frontsteplabs/ResearchScope).
+Open CS research paper dataset maintained by [ResearchScope](https://github.com/newfound-labs/ResearchScope).
 
 Updated automatically via GitHub Actions.
 

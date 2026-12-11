@@ -24,7 +24,7 @@ permissions:
 
 jobs:
   pipeline:
-    if: github.repository == 'frontsteplabs/ResearchScope' || github.event_name == 'workflow_dispatch'
+    if: github.repository == 'newfound-labs/ResearchScope' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - name: Require main branch
@@ -104,7 +104,7 @@ jobs:
 
   deploy:
     needs: pipeline
-    if: github.repository == 'frontsteplabs/ResearchScope'
+    if: github.repository == 'newfound-labs/ResearchScope'
     permissions:
       contents: read
       pages: write
@@ -118,7 +118,7 @@ jobs:
   # (untouched by the --skip-conferences pipeline job), so no dependency needed.
   build-sections:
     name: Build section fine-tuning dataset
-    if: github.repository == 'frontsteplabs/ResearchScope'
+    if: github.repository == 'newfound-labs/ResearchScope'
     permissions:
       contents: read
     runs-on: ubuntu-latest

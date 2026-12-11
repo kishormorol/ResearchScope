@@ -10,7 +10,7 @@ Closes #
 - [ ] I ran the tests locally and they pass (command and result below).
 - [ ] I added or updated tests for the behaviour I changed.
 - [ ] I updated the docs (README, CONTRIBUTING, docstrings) if behaviour or setup changed.
-- [ ] I disclosed AI use below, as [AI_POLICY.md](https://github.com/frontsteplabs/ResearchScope/blob/main/AI_POLICY.md) asks, and I can explain every line of this PR.
+- [ ] I disclosed AI use below, as [AI_POLICY.md](https://github.com/newfound-labs/ResearchScope/blob/main/AI_POLICY.md) asks, and I can explain every line of this PR.
 
 ## Tests run
 

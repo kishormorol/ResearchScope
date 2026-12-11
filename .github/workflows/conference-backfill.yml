@@ -101,7 +101,7 @@ jobs:
 
   deploy:
     needs: backfill
-    if: github.repository == 'frontsteplabs/ResearchScope' && github.event.inputs.dry_run != 'true'
+    if: github.repository == 'newfound-labs/ResearchScope' && github.event.inputs.dry_run != 'true'
     permissions:
       contents: read
       pages: write
