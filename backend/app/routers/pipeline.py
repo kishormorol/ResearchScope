@@ -10,7 +10,7 @@ router = APIRouter(prefix="/pipeline", tags=["pipeline"])
 
 _PIPELINE_SECRET = os.environ.get("PIPELINE_SECRET", "")
 _GH_TOKEN        = os.environ.get("GITHUB_TOKEN", "")
-_GH_REPO         = os.environ.get("GITHUB_REPO", "frontsteplabs/ResearchScope")
+_GH_REPO         = os.environ.get("GITHUB_REPO", "newfound-labs/ResearchScope")
 _GH_WORKFLOW     = os.environ.get("GITHUB_WORKFLOW", "pipeline.yml")
 
 

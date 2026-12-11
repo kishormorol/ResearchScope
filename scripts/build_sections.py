@@ -50,7 +50,7 @@ def _seed_from_hub(out_path: Path) -> tuple[set[str], int]:
     try:
         req = urllib.request.Request(
             _HUB_SECTIONS_URL,
-            headers={"User-Agent": "ResearchScope/1.0 (+https://github.com/frontsteplabs/ResearchScope)"},
+            headers={"User-Agent": "ResearchScope/1.0 (+https://github.com/newfound-labs/ResearchScope)"},
         )
         with urllib.request.urlopen(req, timeout=120) as resp:
             data = resp.read()
